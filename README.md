@@ -22,15 +22,27 @@ The Mbox 2's S/PDIF and MIDI ports are not supported yet.
 
 ## Install
 
-1. Run `bash make_installer.sh` once on a Mac with the Xcode Command Line Tools
-   (`xcode-select --install`). It builds **MboxDIY-1.0.pkg** in this folder.
-2. Double-click the .pkg. The first time, right-click it and choose **Open**, because
-   the package is not notarised by Apple.
-3. Plug in the Mbox. The green light comes on when the driver has booted it.
+**[Download the installer (MboxDIY-1.1.pkg) from the latest release](https://github.com/simonwjc/mbox2-macos-driver/releases/latest)**
 
-To remove the driver, double-click **Uninstall MboxDIY.command**.
+1. Download **MboxDIY-1.1.pkg** from the release page.
+2. **Right-click** the .pkg and choose **Open**, then click Open again. The installer is
+   not notarised by Apple yet, so a normal double-click is blocked the first time.
+3. Follow the installer and enter your password when asked.
+4. Plug in the Mbox. Within a few seconds the green USB light comes on and
+   **Mbox 2 (DIY)** appears in System Settings > Sound and in your audio apps.
 
-For development, `bash install.sh` builds and installs straight from source.
+The installer is universal: one package for Intel and Apple Silicon Macs,
+macOS 10.13 or later.
+
+To remove the driver, run **Uninstall MboxDIY.command** (in the source download).
+
+### Building from source
+
+With the Xcode Command Line Tools installed (`xcode-select --install`):
+
+- `bash make_installer.sh` builds **MboxDIY-1.1.pkg** in this folder. Build on an Apple
+  Silicon Mac to get a universal package.
+- `bash install.sh` builds and installs straight from source, which is handy for development.
 
 ## macOS 14 and later (usbaudiod)
 
