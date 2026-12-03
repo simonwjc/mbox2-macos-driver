@@ -8,6 +8,18 @@ written after Avid's own drivers stopped working on modern macOS.
 - A user-space plug-in (no kernel extension). Tested on Catalina (Intel) and macOS 26 (Apple Silicon M4)
 - Reconnects automatically if the Mbox is unplugged and plugged back in
 
+## Supported hardware
+
+| Mbox 2 | Mbox 2 Mini |
+|:---:|:---:|
+| <img src="docs/mbox2.png" alt="Mbox 2, front and back" width="380"> | <img src="docs/mbox2-mini.png" alt="Mbox 2 Mini, front and back" width="380"> |
+| 2 mic/line/DI inputs, S/PDIF, MIDI | 1 mic/line + 1 line/DI input |
+| Tested: inputs 1 and 2, playback | Tested: inputs 1 and 2, playback |
+
+Both report USB ID **0dba:3000** and use the same driver. Firmware 1.38 or newer is
+recommended (check with `ioreg -p IOUSB -l -w0 | grep bcdDevice`: 312 = 1.38, 320 = 1.40).
+The Mbox 2's S/PDIF and MIDI ports are not supported yet.
+
 ## Install
 
 1. Run `bash make_installer.sh` once on a Mac with the Xcode Command Line Tools
